@@ -1,0 +1,16 @@
+import cv2
+import numpy as np
+from tensorflow.keras.models import load_model
+
+model = load_model("model/tb_model.h5")
+
+img = cv2.imread("dataset/1-s2.0-S0140673620303706-fx1_lrg.jpg", cv2.IMREAD_GRAYSCALE)
+img = cv2.resize(img,(224,224))
+img = img.reshape(1,224,224,1)
+
+prediction = model.predict(img)
+
+if prediction > 0.5:
+    print("Tuberculosis Detected")
+else:
+    print("Normal Chest X-ray")
